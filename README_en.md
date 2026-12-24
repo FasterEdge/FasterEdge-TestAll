@@ -90,7 +90,7 @@ python3 scripts/run_local.py --root /d/Projects/FasterEdge --no-fix-npm-proxy Do
 
 `run_local.py` differs from CI in one step only: CI clones the repository, while the local script runs the same `commands` on the existing working copy. The commands themselves are identical, so local results carry over to CI.
 
-The Go version is not hard-coded in the script. It first reads `defaults.go_version` from `repos.yml` and builds the corresponding mise path; if that version directory does not exist, it scans the install root for all `go/<version>` directories and picks the highest version number; only if neither exists does it fall back to `go` on `PATH`. `repos.yml` currently declares `1.27.4` while the local install root only has `1.27.0`, so the script lands on `go/1.27.0/bin`, and `go version` inside it reports `go1.27.4` because `GOTOOLCHAIN=auto` switches to the cached toolchain demanded by the `go 1.27.4` directive in each `go.mod` (`go env GOVERSION` → `go1.27.4`). Every hop in that chain is checkable, instead of assuming the version that "looks right".
+The Go version is not hard-coded in the script. It first reads `defaults.go_version` from `repos.yml` and builds the corresponding mise path; if that version directory does not exist, it scans the install root for all `go/<version>` directories and picks the highest version number; only if neither exists does it fall back to `go` on `PATH`. `repos.yml` currently declares `1.27.5` while the local install root only has `1.27.0`, so the script lands on `go/1.27.0/bin`, and `go version` inside it reports `go1.27.5` because `GOTOOLCHAIN=auto` switches to the cached toolchain demanded by the `go 1.27.5` directive in each `go.mod` (`go env GOVERSION` → `go1.27.5`). Every hop in that chain is checkable, instead of assuming the version that "looks right".
 
 ### 6. Current manifest state
 
@@ -197,4 +197,4 @@ Baseline before any fix, same command, two measured runs: the first **13 of 17**
 
 Apache-2.0, see the repository LICENSE.
 
-Current version: **1.0.20261124**
+Current version: **1.0.20261224**

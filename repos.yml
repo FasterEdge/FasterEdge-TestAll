@@ -20,8 +20,8 @@
 version: 1
 
 defaults:
-  # 组织级统一工具链版本；各仓 go.mod 均声明 go 1.27.4
-  go_version: '1.27.4'
+  # 组织级统一工具链版本；各仓 go.mod 均声明 go 1.27.5
+  go_version: '1.27.5'
 
 repos:
   - name: FasterEdge

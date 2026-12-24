@@ -45,7 +45,7 @@ def write_manifest(directory: str, text: str) -> str:
 BASE = """
 version: 1
 defaults:
-  go_version: '1.27.4'
+  go_version: '1.27.5'
 repos:
   - name: Alpha
     url: https://example.invalid/Alpha.git
@@ -126,7 +126,7 @@ def test_matrix_shape() -> None:
 
         alpha = include[0]
         check(alpha["ref"] == "main", "ref 透传")
-        check(alpha["go_version"] == "1.27.4", "默认 go_version 生效")
+        check(alpha["go_version"] == "1.27.5", "默认 go_version 生效")
         check(alpha["needs_go"] is True, "Alpha needs_go=True")
         check(alpha["needs_node"] is False, "Alpha needs_node=False")
         check(alpha["commands"] == ["go vet ./...", "go test -count=1 ./..."],
@@ -135,7 +135,7 @@ def test_matrix_shape() -> None:
         beta = include[1]
         check(beta["needs_node"] is True, "Beta needs_node=True")
         check(beta["needs_go"] is False, "Beta needs_go=False")
-        check(beta["go_version"] == "1.27.4", "Beta 沿用默认 go_version")
+        check(beta["go_version"] == "1.27.5", "Beta 沿用默认 go_version")
 
         # 产出必须能被 GitHub Actions 的 fromJSON 解析
         round_trip = json.loads(json.dumps(include))
@@ -180,7 +180,7 @@ def test_repo_level_go_version_override() -> None:
         manifest = load_manifest(path)
         include = build_include(manifest, [])
         check(include[0]["go_version"] == "1.25.0", "条目覆盖 defaults")
-        check(include[1]["go_version"] == "1.27.4", "其余条目仍用 defaults")
+        check(include[1]["go_version"] == "1.27.5", "其余条目仍用 defaults")
 
 
 def main() -> int:

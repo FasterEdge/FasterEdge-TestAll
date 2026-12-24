@@ -89,7 +89,7 @@ python3 scripts/run_local.py --root /d/Projects/FasterEdge --no-fix-npm-proxy Do
 
 `run_local.py` 与 CI 的差别只有一步：CI 会 `git clone`，本机脚本跳过 clone、直接在各仓已有的工作副本上执行同样的 `commands`。命令本身完全一致，因此本机结论可以直接推断 CI 行为。
 
-Go 版本不写死在脚本里：脚本先读 `repos.yml` 的 `defaults.go_version`，按该版本拼出 mise 安装路径；若该版本目录不存在，则扫描安装根下所有 `go/<version>` 目录并取版本号最高的一个；都没有才回落到 PATH 上的 `go`。当前 `repos.yml` 声明 `1.27.4`，本机安装根实际只装了 `1.27.0`，因此实际命中的是 `go/1.27.0/bin`，而 `go version` 在该目录下运行时因 `go.mod` 的 `go 1.27.4` 指令与 `GOTOOLCHAIN=auto` 会自动切到已缓存的 `go1.27.4` toolchain（`go env GOVERSION` 输出 `go1.27.4`）——脚本命中哪个目录、编译实际用哪个版本，链路上都可核对，不做"看起来是 1.27.4"的假设。
+Go 版本不写死在脚本里：脚本先读 `repos.yml` 的 `defaults.go_version`，按该版本拼出 mise 安装路径；若该版本目录不存在，则扫描安装根下所有 `go/<version>` 目录并取版本号最高的一个；都没有才回落到 PATH 上的 `go`。当前 `repos.yml` 声明 `1.27.5`，本机安装根实际只装了 `1.27.0`，因此实际命中的是 `go/1.27.0/bin`，而 `go version` 在该目录下运行时因 `go.mod` 的 `go 1.27.5` 指令与 `GOTOOLCHAIN=auto` 会自动切到已缓存的 `go1.27.5` toolchain（`go env GOVERSION` 输出 `go1.27.5`）——脚本命中哪个目录、编译实际用哪个版本，链路上都可核对，不做"看起来是 1.27.5"的假设。
 
 ### 六、当前清单状态
 
@@ -211,4 +211,4 @@ done
 
 Apache-2.0，详见仓库 LICENSE。
 
-当前版本：**1.0.20261124**
+当前版本：**1.0.20261224**
